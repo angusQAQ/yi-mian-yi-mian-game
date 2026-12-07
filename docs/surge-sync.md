@@ -3,7 +3,7 @@
 ## 兩個固定入口
 
 - [GitHub Pages 遊戲](https://angusqaq.github.io/yi-mian-yi-mian-game/)
-- [Surge 遊戲](https://angusqaq-yi-mian-yi-mian.surge.sh/)
+- [Surge 遊戲](https://yi-mian-yi-mian.surge.sh/)
 
 兩個網址發布同一個 GitHub 專案的 `main` 分支。網址不需要因每次更新而更換；能否長期使用，仍取決於帳戶、儲存庫及託管服務持續有效。兩個平台各自部署，因此完成時間可能相差數分鐘。
 
@@ -35,7 +35,7 @@ npx --yes surge@0.58.1 login
 如果 Actions 顯示憑證失效，先登入 Surge，再建立限定此網站的憑證：
 
 ```sh
-npx --yes surge@0.58.1 tokens add --domain angusqaq-yi-mian-yi-mian.surge.sh -m "yi-mian GitHub Actions"
+npx --yes surge@0.58.1 tokens add --domain yi-mian-yi-mian.surge.sh -m "yi-mian GitHub Actions"
 ```
 
 將新憑證填入 GitHub 儲存庫的「Settings → Secrets and variables → Actions → SURGE_TOKEN」，然後重新執行 `Deploy Surge`。不要以一般 Repository Variable 保存憑證。

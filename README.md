@@ -2,7 +2,7 @@
 
 本專案是一款供小學二年級學生學習「一面……一面……」句式的互動網頁程式。遊戲以繪本風格插圖配合簡短文字，透過「看圖判斷」及「競賽造句」兩個環節，協助學生理解同時進行的動作、辨識句子的主語，並練習組成完整而合理的句子。
 
-**[GitHub Pages 遊戲](https://angusqaq.github.io/yi-mian-yi-mian-game/)** · **[Surge 遊戲](https://angusqaq-yi-mian-yi-mian.surge.sh/)** · **[下載單檔離線 HTML](https://github.com/angusQAQ/yi-mian-yi-mian-game/releases/download/offline-v1/yi-mian-yi-mian-offline.html)**
+**[GitHub Pages 遊戲](https://angusqaq.github.io/yi-mian-yi-mian-game/)** · **[Surge 遊戲](https://yi-mian-yi-mian.surge.sh/)** · **[下載單檔離線 HTML](https://github.com/angusQAQ/yi-mian-yi-mian-game/releases/download/offline-v1/yi-mian-yi-mian-offline.html)**
 
 線上版同時由 GitHub Pages 及 Surge 託管，無須保持本機電腦開啟。兩個網址可固定使用；長期可用性取決於帳戶、儲存庫及託管服務持續有效。
 

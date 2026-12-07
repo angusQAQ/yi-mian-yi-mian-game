@@ -26,7 +26,7 @@ jobs:
       - name: Publish to Surge
         env:
           SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
-        run: npx --yes surge@0.58.1 ./build/surge angusqaq-yi-mian-yi-mian.surge.sh
+        run: npx --yes surge@0.58.1 ./build/surge yi-mian-yi-mian.surge.sh
       - name: Verify deployed revision
         env:
           EXPECTED_COMMIT: ${{ github.sha }}
@@ -34,7 +34,7 @@ jobs:
           python3 - <<'PY'
           import json, os, time, urllib.request
           expected = os.environ['EXPECTED_COMMIT']
-          url = 'https://angusqaq-yi-mian-yi-mian.surge.sh/deployment.json?v=' + expected
+          url = 'https://yi-mian-yi-mian.surge.sh/deployment.json?v=' + expected
           for attempt in range(12):
               try:
                   with urllib.request.urlopen(url, timeout=20) as response:
