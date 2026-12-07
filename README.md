@@ -2,9 +2,11 @@
 
 本專案是一款供小學二年級學生學習「一面……一面……」句式的互動網頁程式。遊戲以繪本風格插圖配合簡短文字，透過「看圖判斷」及「競賽造句」兩個環節，協助學生理解同時進行的動作、辨識句子的主語，並練習組成完整而合理的句子。
 
-**[開啟線上遊戲（固定網址）](https://angusqaq.github.io/yi-mian-yi-mian-game/)** · **[下載單檔離線 HTML](https://github.com/angusQAQ/yi-mian-yi-mian-game/releases/download/offline-v1/yi-mian-yi-mian-offline.html)**
+**[GitHub Pages 遊戲](https://angusqaq.github.io/yi-mian-yi-mian-game/)** · **[Surge 遊戲](https://angusqaq-yi-mian-yi-mian.surge.sh/)** · **[下載單檔離線 HTML](https://github.com/angusQAQ/yi-mian-yi-mian-game/releases/download/offline-v1/yi-mian-yi-mian-offline.html)**
 
-線上版由 GitHub Pages 託管，無須保持本機電腦開啟。保留本儲存庫及 Pages 設定，即可持續使用上述固定網址。
+線上版同時由 GitHub Pages 及 Surge 託管，無須保持本機電腦開啟。兩個網址可固定使用；長期可用性取決於帳戶、儲存庫及託管服務持續有效。
+
+推送至 `main` 後，兩個網站會各自自動部署。完整操作步驟、登入說明及課堂教學流程，請參閱[網站同步更新與課堂使用](docs/surge-sync.md)。
 
 ![遊戲首頁：選擇看圖判斷或競賽造句](docs/screenshots/home.jpg)
 
@@ -173,7 +175,7 @@ node tools/test_single_html.cjs
 
 ## 網站更新與資料保存
 
-GitHub Pages 使用 `main` 分支的根目錄。修改、測試並推送至 `main` 後，GitHub 會重新部署，遊戲沿用同一個固定網址。
+GitHub Pages 使用 `main` 分支的根目錄。修改、測試並推送至 `main` 後，GitHub Pages 及 `Deploy Surge` 工作流程會分別重新部署，兩個網站沿用各自的固定網址。請在 Actions 確認兩項部署均成功，才視為同步完成；部署時間可能相差數分鐘。
 
 分數及句子紀錄僅保存在當前頁面，重新載入後便會清除。遊戲沒有登入、錄音或上傳學生資料的功能。
 

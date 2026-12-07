@@ -1,0 +1,50 @@
+name: Deploy Surge
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: surge-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare game files
+        run: python3 tools/prepare_surge.py
+      - name: Publish to Surge
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: npx --yes surge@0.58.1 ./build/surge angusqaq-yi-mian-yi-mian.surge.sh
+      - name: Verify deployed revision
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request
+          expected = os.environ['EXPECTED_COMMIT']
+          url = 'https://angusqaq-yi-mian-yi-mian.surge.sh/deployment.json?v=' + expected
+          for attempt in range(12):
+              try:
+                  with urllib.request.urlopen(url, timeout=20) as response:
+                      deployed = json.load(response)
+                  if deployed.get('commit') == expected:
+                      print('Verified Surge revision:', expected)
+                      break
+              except Exception as error:
+                  print('Waiting for deployment:', type(error).__name__)
+              time.sleep(10)
+          else:
+              raise SystemExit('Surge did not serve the expected revision.')
+          PY
